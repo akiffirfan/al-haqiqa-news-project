@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Al-Haqiqa News Portal - Modern Editorial Design */
+    --background: 40 20% 98%;
+    --foreground: 220 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+
+    /* Deep navy blue - trust and authority */
+    --primary: 220 60% 25%;
+    --primary-foreground: 40 20% 98%;
+
+    /* Warm beige secondary */
+    --secondary: 40 30% 92%;
+    --secondary-foreground: 220 25% 10%;
+
+    --muted: 40 15% 94%;
+    --muted-foreground: 220 10% 45%;
+
+    /* Gold accent for premium feel */
+    --accent: 38 70% 50%;
+    --accent-foreground: 220 25% 10%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success green */
+    --success: 142 70% 35%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning amber */
+    --warning: 38 92% 50%;
+    --warning-foreground: 220 25% 10%;
+
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 220 60% 25%;
+
+    --radius: 0.5rem;
+
+    /* Role-specific colors */
+    --role-journalist: 210 80% 50%;
+    --role-editor: 280 65% 50%;
+    --role-admin: 0 72% 51%;
+
+    /* Workflow state colors */
+    --state-draft: 220 10% 50%;
+    --state-pending: 38 92% 50%;
+    --state-approved: 142 70% 35%;
+    --state-rejected: 0 72% 51%;
+    --state-published: 220 60% 25%;
+
+    /* Verification badge */
+    --verified: 142 70% 35%;
+
+    --sidebar-background: 220 25% 10%;
+    --sidebar-foreground: 40 20% 95%;
+    --sidebar-primary: 38 70% 50%;
+    --sidebar-primary-foreground: 220 25% 10%;
+    --sidebar-accent: 220 30% 18%;
+    --sidebar-accent-foreground: 40 20% 95%;
+    --sidebar-border: 220 30% 20%;
+    --sidebar-ring: 38 70% 50%;
+  }
+
+  .dark {
+    --background: 220 25% 8%;
+    --foreground: 40 20% 95%;
+
+    --card: 220 25% 12%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 220 25% 12%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 38 70% 50%;
+    --primary-foreground: 220 25% 10%;
+
+    --secondary: 220 25% 18%;
+    --secondary-foreground: 40 20% 95%;
+
+    --muted: 220 25% 15%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 38 70% 50%;
+    --accent-foreground: 220 25% 10%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 220 25% 10%;
+
+    --border: 220 25% 20%;
+    --input: 220 25% 20%;
+    --ring: 38 70% 50%;
+
+    --sidebar-background: 220 30% 6%;
+    --sidebar-foreground: 40 20% 95%;
+    --sidebar-primary: 38 70% 50%;
+    --sidebar-primary-foreground: 220 25% 10%;
+    --sidebar-accent: 220 30% 12%;
+    --sidebar-accent-foreground: 40 20% 95%;
+    --sidebar-border: 220 30% 15%;
+    --sidebar-ring: 38 70% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .article-content {
+    @apply prose prose-lg max-w-none;
+  }
+
+  .article-content p {
+    @apply leading-relaxed mb-4;
+  }
+
+  .verified-badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+    background: hsl(var(--verified) / 0.1);
+    color: hsl(var(--verified));
+  }
+
+  .role-badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wide;
+  }
+
+  .role-badge-journalist {
+    background: hsl(var(--role-journalist) / 0.1);
+    color: hsl(var(--role-journalist));
+  }
+
+  .role-badge-editor {
+    background: hsl(var(--role-editor) / 0.1);
+    color: hsl(var(--role-editor));
+  }
+
+  .role-badge-admin {
+    background: hsl(var(--role-admin) / 0.1);
+    color: hsl(var(--role-admin));
+  }
+
+  .state-badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+
+  .state-draft {
+    background: hsl(var(--state-draft) / 0.1);
+    color: hsl(var(--state-draft));
+  }
+
+  .state-pending {
+    background: hsl(var(--state-pending) / 0.1);
+    color: hsl(var(--state-pending));
+  }
+
+  .state-approved {
+    background: hsl(var(--state-approved) / 0.1);
+    color: hsl(var(--state-approved));
+  }
+
+  .state-rejected {
+    background: hsl(var(--state-rejected) / 0.1);
+    color: hsl(var(--state-rejected));
+  }
+
+  .state-published {
+    background: hsl(var(--state-published) / 0.1);
+    color: hsl(var(--state-published));
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
