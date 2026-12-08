@@ -2,7 +2,7 @@
 
 A news CMS where every article goes through a signed editorial workflow before it reaches the public. Journalists write and submit, editors approve and publish, administrators manage users. Access rules are enforced in the database with Postgres Row Level Security, not just in the UI.
 
-Group project for **STTKC3033 Secure Software Development**, School of Computing, Universiti Utara Malaysia (semester A251, Dec 2025 – Jan 2026). Scaffolded with Lovable, backed by Supabase. See [Team](#team).
+Group project for **STTKC3033 Secure Software Development**, School of Computing, Universiti Utara Malaysia (semester A251, Dec 2025 – Jan 2026). Built with React and Supabase. See [Team](#team).
 
 ![Home page](docs/screenshots/home.png)
 
@@ -156,7 +156,7 @@ After that, the admin can change other users' roles from **User Management**.
 - **Audit Logs has no nav link**; open `/dashboard/audit` directly.
 - **Admin Settings** toggles don't save anything.
 - `get_user_role()` can be called for any user ID, so anyone signed in can look up another user's role.
-- `supabase/config.toml` still points to the original Lovable project ID, not the one in `.env`.
+- `supabase/config.toml` still points to an older Supabase project ID, not the one in `.env`.
 - The `.env` file was committed in early history. It only held the Supabase URL and publishable (client-side) key, which are meant to be public, and that project no longer exists. It's now untracked; use `.env.example`.
 
 ## Team
