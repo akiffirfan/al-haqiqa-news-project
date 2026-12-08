@@ -6,7 +6,7 @@ Group project for **STTKC3033 Secure Software Development**, School of Computing
 
 ![Home page](docs/screenshots/home.png)
 
-> Screenshots use sample data. The original Supabase project has been shut down, so the old deployment no longer loads articles. See [Running it again](#running-it-again).
+> Screenshots use sample data. The original Supabase project has been shut down, so the old deployment ([final-secure-software.vercel.app](https://final-secure-software.vercel.app)) no longer loads articles. See [Running it again](#running-it-again).
 
 ## Features
 
